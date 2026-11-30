@@ -1,46 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptive-icon foreground. Source of truth: tools/icon-foreground.svg
-     (re-render legacy PNGs with tools/render-icons.sh). The brand colour
-     comes from the background layer; everything brand-coloured in the SVG
-     is a real hole here (evenOdd), so the monochrome/themed icon keeps the
-     same detail instead of filling in. -->
+<!-- Written by tools/make_icon.py; edit that script, not this file. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-
-    <!-- Bunny ears: family motif shared with migs-music / migs-pod. Outer
-         ellipse with the inner-ear ellipse cut out. -->
-    <group android:rotation="-12" android:pivotX="45" android:pivotY="34">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M37.5,34 a7.5,20 0 1,0 15,0 a7.5,20 0 1,0 -15,0 Z M41.8,35 a3.2,12 0 1,0 6.4,0 a3.2,12 0 1,0 -6.4,0 Z" />
+    <group android:scaleX="0.140625" android:scaleY="0.140625" android:translateX="18" android:translateY="18">
+        <group android:scaleX="0.987805" android:scaleY="0.987805" android:translateX="3.121951" android:translateY="2.134146">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M205.43,253.03 C147.93,198.18 93.13,92.12 146.98,69.26 C200.83,46.41 239.06,159.5 238.57,238.97 Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M273.43,238.97 C272.94,159.5 311.17,46.41 365.02,69.26 C418.87,92.12 364.07,198.18 306.57,253.03 Z" />
+            <path android:fillColor="#FF6EE7B7" android:pathData="M202.46,199.97 C194.73,203.26 168.97,172.25 153.88,136.71 C145.3,116.5 146.59,96.59 156.75,92.28 C166.91,87.96 182.12,100.87 190.7,121.08 C205.79,156.62 210.2,196.69 202.46,199.97 Z" />
+            <path android:fillColor="#FF6EE7B7" android:pathData="M309.54,199.97 C301.8,196.69 306.21,156.62 321.3,121.08 C329.88,100.87 345.09,87.96 355.25,92.28 C365.41,96.59 366.7,116.5 358.12,136.71 C343.03,172.25 317.27,203.26 309.54,199.97 Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M172,214 H308 L360,266 V442 A20,20 0 0 1 340,462 H172 A20,20 0 0 1 152,442 V234 A20,20 0 0 1 172,214 Z" />
+            <path android:fillColor="#FF6EE7B7" android:pathData="M308,214 V256 Q308,266 318,266 H360 Z" />
+            <path android:fillColor="#FF34D399" android:pathData="M192,276 H262.4 A8,8 0 0 1 262.4,292 H192 A8,8 0 0 1 192,276 Z" />
+            <path android:fillColor="#FF34D399" android:pathData="M192,314 H320 A8,8 0 0 1 320,330 H192 A8,8 0 0 1 192,314 Z" />
+            <path android:fillColor="#FF34D399" android:pathData="M192,392 H320 A8,8 0 0 1 320,408 H192 A8,8 0 0 1 192,392 Z" />
+            <path android:fillColor="#FF34D399" android:pathData="M192,426 H279.68 A8,8 0 0 1 279.68,442 H192 A8,8 0 0 1 192,426 Z" />
+            <path android:fillColor="#386EE7B7" android:pathData="M133,338 H379 A23,23 0 0 1 379,384 H133 A23,23 0 0 1 133,338 Z" />
+            <path android:fillColor="#666EE7B7" android:pathData="M124,347 H388 A14,14 0 0 1 388,375 H124 A14,14 0 0 1 124,347 Z" />
+            <path android:fillColor="#FFFFFFFF" android:pathData="M116.5,354.5 H395.5 A6.5,6.5 0 0 1 395.5,367.5 H116.5 A6.5,6.5 0 0 1 116.5,354.5 Z" />
+        </group>
     </group>
-    <group android:rotation="12" android:pivotX="63" android:pivotY="34">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M55.5,34 a7.5,20 0 1,0 15,0 a7.5,20 0 1,0 -15,0 Z M59.8,35 a3.2,12 0 1,0 6.4,0 a3.2,12 0 1,0 -6.4,0 Z" />
-    </group>
-
-    <!-- Document page (rounded rect) with the two text lines and the scan
-         beam cut out as stadium-shaped holes. -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M43.5,54 H64.5 A3.5,3.5 0 0,1 68,57.5 V80.5 A3.5,3.5 0 0,1 64.5,84 H43.5 A3.5,3.5 0 0,1 40,80.5 V57.5 A3.5,3.5 0 0,1 43.5,54 Z M46,60.8 H62 A1.2,1.2 0 0,1 62,63.2 H46 A1.2,1.2 0 0,1 46,60.8 Z M45,68.1 H63 A1.9,1.9 0 0,1 63,71.9 H45 A1.9,1.9 0 0,1 45,68.1 Z M46,76.8 H62 A1.2,1.2 0 0,1 62,79.2 H46 A1.2,1.2 0 0,1 46,76.8 Z" />
-
-    <!-- Scanner light bar: nibs poking past the page edges, level with the beam. -->
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.8"
-        android:strokeLineCap="round"
-        android:pathData="M33,70 H40" />
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.8"
-        android:strokeLineCap="round"
-        android:pathData="M68,70 H75" />
 </vector>

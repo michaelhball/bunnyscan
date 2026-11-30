@@ -1,34 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
-  <!-- migs-scan launcher icon -->
-  <!-- Family motif: bunny ears (shared with migs-music, migs-pod) + a -->
-  <!-- document being scanned. Brand colour #1F3A5F (ink blue). -->
-  <rect width="108" height="108" fill="#1F3A5F"/>
-
-  <!-- Bunny ears: identical geometry to migs-music / migs-pod -->
-  <g fill="#FFFFFF">
-    <ellipse cx="45" cy="34" rx="7.5" ry="20" transform="rotate(-12 45 34)"/>
-    <ellipse cx="63" cy="34" rx="7.5" ry="20" transform="rotate(12 63 34)"/>
-    <!-- Inner ear accent -->
-    <ellipse cx="45" cy="35" rx="3.2" ry="12" transform="rotate(-12 45 35)" fill="#1F3A5F"/>
-    <ellipse cx="63" cy="35" rx="3.2" ry="12" transform="rotate(12 63 35)" fill="#1F3A5F"/>
-  </g>
-
-  <!-- Document page: solid white, gives the same visual weight as the -->
-  <!-- mic (pod) / note (music) glyphs -->
-  <rect x="40" y="54" width="28" height="30" rx="3.5" fill="#FFFFFF"/>
-
-  <!-- Page text lines + scan beam, brand colour (echoes pod's mic grille) -->
-  <g stroke="#1F3A5F" stroke-linecap="round" fill="none">
-    <line x1="46" y1="62" x2="62" y2="62" stroke-width="2.4"/>
-    <line x1="45" y1="70" x2="63" y2="70" stroke-width="3.8"/>
-    <line x1="46" y1="78" x2="62" y2="78" stroke-width="2.4"/>
-  </g>
-
-  <!-- Scanner light bar: white nibs poking past the page edges, level with -->
-  <!-- the beam, to read unmistakably as an active scan sweep -->
-  <g stroke="#FFFFFF" stroke-linecap="round" fill="none" stroke-width="3.8">
-    <line x1="33" y1="70" x2="40" y2="70"/>
-    <line x1="68" y1="70" x2="75" y2="70"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<!-- Written by tools/make_icon.py. -->
+<defs><linearGradient id="bg" x2="1" y2="1"><stop offset="0" stop-color="#334155"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g transform="translate(256 256) scale(0.987805) translate(-256 -257)"><path d="M205.43,253.03 C147.93,198.18 93.13,92.12 146.98,69.26 C200.83,46.41 239.06,159.5 238.57,238.97 Z" fill="#FFFFFF"/><path d="M273.43,238.97 C272.94,159.5 311.17,46.41 365.02,69.26 C418.87,92.12 364.07,198.18 306.57,253.03 Z" fill="#FFFFFF"/><path d="M202.46,199.97 C194.73,203.26 168.97,172.25 153.88,136.71 C145.3,116.5 146.59,96.59 156.75,92.28 C166.91,87.96 182.12,100.87 190.7,121.08 C205.79,156.62 210.2,196.69 202.46,199.97 Z" fill="#6EE7B7"/><path d="M309.54,199.97 C301.8,196.69 306.21,156.62 321.3,121.08 C329.88,100.87 345.09,87.96 355.25,92.28 C365.41,96.59 366.7,116.5 358.12,136.71 C343.03,172.25 317.27,203.26 309.54,199.97 Z" fill="#6EE7B7"/><path d="M172,214 H308 L360,266 V442 A20,20 0 0 1 340,462 H172 A20,20 0 0 1 152,442 V234 A20,20 0 0 1 172,214 Z" fill="#FFFFFF"/><path d="M308,214 V256 Q308,266 318,266 H360 Z" fill="#6EE7B7"/><path d="M192,276 H262.4 A8,8 0 0 1 262.4,292 H192 A8,8 0 0 1 192,276 Z" fill="#34D399"/><path d="M192,314 H320 A8,8 0 0 1 320,330 H192 A8,8 0 0 1 192,314 Z" fill="#34D399"/><path d="M192,392 H320 A8,8 0 0 1 320,408 H192 A8,8 0 0 1 192,392 Z" fill="#34D399"/><path d="M192,426 H279.68 A8,8 0 0 1 279.68,442 H192 A8,8 0 0 1 192,426 Z" fill="#34D399"/><path d="M133,338 H379 A23,23 0 0 1 379,384 H133 A23,23 0 0 1 133,338 Z" fill="#6EE7B7" opacity="0.22"/><path d="M124,347 H388 A14,14 0 0 1 388,375 H124 A14,14 0 0 1 124,347 Z" fill="#6EE7B7" opacity="0.4"/><path d="M116.5,354.5 H395.5 A6.5,6.5 0 0 1 395.5,367.5 H116.5 A6.5,6.5 0 0 1 116.5,354.5 Z" fill="#FFFFFF"/></g>
 </svg>

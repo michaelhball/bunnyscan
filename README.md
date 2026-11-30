@@ -115,6 +115,7 @@ app/
     ui/                          # MigsScanApp, ScanViewModel, ScannerLauncher
   src/test/                      # local JVM / Robolectric suite
   src/androidTest/               # on-device suite
-tools/icon.svg                   # launcher icon source; tools/render-icons.sh re-renders the legacy PNGs
+tools/make_icon.py               # writes every launcher icon file; its PALETTE line picks the background colour
+tools/render-icons.sh            # renders the PNG icons and the Google Play icon from tools/icon.svg
 .github/workflows/ci.yml         # build + unit tests on every push
 ```

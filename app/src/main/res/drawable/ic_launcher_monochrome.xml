@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by tools/make_icon.py; edit that script, not this file. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="0.140625" android:scaleY="0.140625" android:translateX="18" android:translateY="18">
+        <group android:scaleX="0.987805" android:scaleY="0.987805" android:translateX="3.121951" android:translateY="2.134146">
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M205.43,253.03 C147.93,198.18 93.13,92.12 146.98,69.26 C200.83,46.41 239.06,159.5 238.57,238.97 Z M202.46,199.97 C194.73,203.26 168.97,172.25 153.88,136.71 C145.3,116.5 146.59,96.59 156.75,92.28 C166.91,87.96 182.12,100.87 190.7,121.08 C205.79,156.62 210.2,196.69 202.46,199.97 Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M273.43,238.97 C272.94,159.5 311.17,46.41 365.02,69.26 C418.87,92.12 364.07,198.18 306.57,253.03 Z M309.54,199.97 C301.8,196.69 306.21,156.62 321.3,121.08 C329.88,100.87 345.09,87.96 355.25,92.28 C365.41,96.59 366.7,116.5 358.12,136.71 C343.03,172.25 317.27,203.26 309.54,199.97 Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M172,214 H300 V274 H360 V345 H152 V234 A20,20 0 0 1 172,214 Z M192,276 H262.4 A8,8 0 0 1 262.4,292 H192 A8,8 0 0 1 192,276 Z M192,314 H320 A8,8 0 0 1 320,330 H192 A8,8 0 0 1 192,314 Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M152,377 H360 V442 A20,20 0 0 1 340,462 H172 A20,20 0 0 1 152,442 Z M192,392 H320 A8,8 0 0 1 320,408 H192 A8,8 0 0 1 192,392 Z M192,426 H279.68 A8,8 0 0 1 279.68,442 H192 A8,8 0 0 1 192,426 Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M308,214 V256 Q308,266 318,266 H360 Z" />
+            <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M118,353 H394 A8,8 0 0 1 394,369 H118 A8,8 0 0 1 118,353 Z" />
+        </group>
+    </group>
+</vector>
