@@ -20,11 +20,17 @@ import java.io.File
 /**
  * FileProvider subclass that synthesises thumbnails for the share chooser.
  *
- * The default FileProvider answers `openTypedAssetFile` with null, so the
- * system chooser ends up showing a generic icon next to the file name.
- * Here we return a downsampled JPEG instead — decoded from the source
- * image, or rendered from the first PDF page — cached on disk per
- * (URI, size) so the chooser scrolls smoothly.
+ * The default FileProvider has no thumbnail to offer, so the system chooser
+ * shows a generic icon next to the file name. This provider answers a
+ * thumbnail request with a downsampled JPEG instead, decoded from the source
+ * image or rendered from the first PDF page, and cached on disk per URI and
+ * size so the chooser scrolls smoothly.
+ *
+ * A thumbnail request asks for an image type and passes a size in the
+ * options, which is what ContentResolver.loadThumbnail sends. Every other
+ * typed read goes to the base provider and gets the file itself, so a
+ * receiving app that asks for the shared file in any type gets the real PDF
+ * or image, never a preview.
  */
 class ScanFileProvider : FileProvider() {
 
@@ -34,18 +40,18 @@ class ScanFileProvider : FileProvider() {
         opts: Bundle?,
         signal: CancellationSignal?,
     ): AssetFileDescriptor? {
-        if (!mimeTypeFilter.startsWith("image/") && mimeTypeFilter != "*/*") {
+        val size = requestedSize(opts)
+        if (size == null || !mimeTypeFilter.startsWith("image/")) {
             return super.openTypedAssetFile(uri, mimeTypeFilter, opts, signal)
         }
-        return runCatching { synthesiseThumbnail(uri, opts) }
+        return runCatching { synthesiseThumbnail(uri, size) }
             .onFailure { Log.w(TAG, "Thumbnail failed for $uri", it) }
             .getOrNull()
             ?: super.openTypedAssetFile(uri, mimeTypeFilter, opts, signal)
     }
 
-    private fun synthesiseThumbnail(uri: Uri, opts: Bundle?): AssetFileDescriptor? {
+    private fun synthesiseThumbnail(uri: Uri, size: Point): AssetFileDescriptor? {
         val ctx = context ?: return null
-        val size = sizeHint(opts)
         val ext = uri.lastPathSegment?.substringAfterLast('.', "")?.lowercase().orEmpty()
 
         val cache = File(ctx.cacheDir, "thumbs").apply { mkdirs() }
@@ -76,16 +82,14 @@ class ScanFileProvider : FileProvider() {
         super.openFile(uri, "r")
             ?: throw IllegalStateException("Could not open source for $uri")
 
-    private fun sizeHint(opts: Bundle?): Point {
-        val raw = opts?.let {
-            @Suppress("DEPRECATION")
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                it.getParcelable(ContentResolver.EXTRA_SIZE, Point::class.java)
-            } else {
-                it.getParcelable(ContentResolver.EXTRA_SIZE)
-            } as Point?
-        }
-        return raw ?: Point(DefaultThumbSize, DefaultThumbSize)
+    /** The thumbnail size the caller asked for, or null when the read is not a thumbnail request. */
+    private fun requestedSize(opts: Bundle?): Point? = opts?.let {
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            it.getParcelable(ContentResolver.EXTRA_SIZE, Point::class.java)
+        } else {
+            it.getParcelable(ContentResolver.EXTRA_SIZE)
+        } as Point?
     }
 
     private fun decodeDownsampled(pfd: ParcelFileDescriptor, target: Point): Bitmap? {
@@ -132,6 +136,5 @@ class ScanFileProvider : FileProvider() {
 
     companion object {
         private const val TAG = "ScanFileProvider"
-        private const val DefaultThumbSize = 512
     }
 }

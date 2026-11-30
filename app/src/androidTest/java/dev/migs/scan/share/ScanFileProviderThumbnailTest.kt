@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Point
+import android.net.Uri
 import android.os.Bundle
 import androidx.core.content.FileProvider
 import androidx.test.core.app.ApplicationProvider
@@ -21,9 +22,10 @@ import java.io.File
 
 /**
  * Verifies the chooser-thumbnail path end-to-end via the real FileProvider
- * resolver. Uses ContentResolver.openTypedAssetFileDescriptor rather than
- * touching the provider class directly, so we exercise the exact code path
- * the system chooser does.
+ * resolver, and that every read that is not a thumbnail request gets the
+ * file itself. Uses ContentResolver.openTypedAssetFileDescriptor rather than
+ * touching the provider class directly, so the tests exercise the exact code
+ * path the system chooser and receiving apps do.
  */
 @RunWith(AndroidJUnit4::class)
 class ScanFileProviderThumbnailTest {
@@ -98,6 +100,50 @@ class ScanFileProviderThumbnailTest {
             context.contentResolver.openTypedAssetFileDescriptor(uri, "image/*", sizeOpts(256, 256))
         }.exceptionOrNull()
         assertThat(thrown).isInstanceOf(java.io.FileNotFoundException::class.java)
+    }
+
+    @Test fun anyTypeReadOfAPdfReturnsThePdfItself() {
+        // A receiving app that asks for "*/*" wants the shared file, whatever
+        // its type, not a preview of it.
+        val bytes = tinyPdfBytes()
+        val pdf = File(shareDir, "Invoice.pdf").apply { writeBytes(bytes) }
+
+        val read = readTyped(uriFor(pdf), "*/*", opts = null)
+
+        assertThat(read).isEqualTo(bytes)
+    }
+
+    @Test fun anyTypeReadOfAJpegReturnsTheFullImage() {
+        // 2400 px is wide enough that a thumbnail would come back smaller.
+        val bytes = bigJpegBytes(width = 2400, color = Color.RED)
+        val jpg = File(shareDir, "Invoice.jpg").apply { writeBytes(bytes) }
+
+        val read = readTyped(uriFor(jpg), "*/*", opts = null)
+
+        assertThat(decodedWidth(read)).isEqualTo(2400)
+        assertThat(read).isEqualTo(bytes)
+    }
+
+    @Test fun imageReadWithoutASizeReturnsTheFullImage() {
+        // A size in the options is what marks a thumbnail request. Without
+        // one, a reader asking for "image/*" wants the image at full size.
+        val bytes = bigJpegBytes(width = 2400, color = Color.RED)
+        val jpg = File(shareDir, "Invoice.jpg").apply { writeBytes(bytes) }
+
+        val read = readTyped(uriFor(jpg), "image/*", opts = null)
+
+        assertThat(decodedWidth(read)).isEqualTo(2400)
+        assertThat(read).isEqualTo(bytes)
+    }
+
+    private fun readTyped(uri: Uri, mimeTypeFilter: String, opts: Bundle?): ByteArray =
+        context.contentResolver.openTypedAssetFileDescriptor(uri, mimeTypeFilter, opts)!!
+            .createInputStream().use { it.readBytes() }
+
+    private fun decodedWidth(bytes: ByteArray): Int {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        return bounds.outWidth
     }
 
     private fun uriFor(file: File) = FileProvider.getUriForFile(
