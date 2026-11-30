@@ -1,4 +1,4 @@
-# MigsScan
+# bunnyscan
 
 A no-frills Android document scanner. Open the app, tap **Scan**, point your
 phone at the page, share the result as a PDF (or JPEG / PNG). No ads, no
@@ -73,7 +73,7 @@ The project is a standard Gradle Android build. You need:
 ./gradlew :app:installDebug       # install on a connected device
 ```
 
-The debug APK lands in `app/build/outputs/apk/debug/`.
+The debug APK lands in `app/build/outputs/apk/debug/`. A debug build installs as a separate app, "bunnyscan debug" (`dev.migs.bunnyscan.debug`), beside the Play build (`dev.migs.bunnyscan`). [RELEASING.md](RELEASING.md) covers signing and Google Play.
 
 ## Tests
 

@@ -178,7 +178,7 @@ fun MigsScanApp(
                         )
                     } else {
                         TopAppBar(
-                            title = { Text("MigsScan") },
+                            title = { Text("bunnyscan") },
                             actions = {
                                 IconButton(onClick = { settingsOpen = true }) {
                                     Icon(Icons.Filled.Settings, contentDescription = "Settings")
