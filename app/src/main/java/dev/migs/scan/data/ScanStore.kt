@@ -2,6 +2,7 @@ package dev.migs.scan.data
 
 import android.content.Context
 import android.net.Uri
+import dev.migs.scan.R
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -18,6 +19,7 @@ class ScanStore(
     private val pdfBuilder: (pages: List<File>, outFile: File) -> Unit = PdfBuilder::build,
     private val cardComposer: (sides: List<CardComposer.Side>, spec: CardComposer.Spec, outFile: File) -> Unit =
         CardComposer::compose,
+    private val publicCopies: PublicCopies = DocumentsFolder(context, context.getString(R.string.public_folder)),
 ) {
 
     private val root: File by lazy {
@@ -44,6 +46,7 @@ class ScanStore(
 
         val name = defaultName(createdAt, payload.kind)
         File(dir, NameFile).writeText(name)
+        publish(dir, name, pdf)
 
         val perPage = mutableListOf<String>()
         for ((index, page) in pages.withIndex()) {
@@ -136,12 +139,16 @@ class ScanStore(
     }
 
     suspend fun delete(scan: Scan) = withContext(ioDispatcher) {
-        scan.pdf.parentFile?.deleteRecursively()
+        val dir = scan.pdf.parentFile ?: return@withContext
+        publicCopyOf(dir)?.let(publicCopies::delete)
+        dir.deleteRecursively()
     }
 
     suspend fun rename(scan: Scan, newName: String): Scan = withContext(ioDispatcher) {
         val trimmed = newName.trim().ifEmpty { defaultName(scan.createdAt) }
-        File(scan.pdf.parentFile, NameFile).writeText(trimmed)
+        val dir = scan.pdf.parentFile ?: error("Scan dir missing")
+        File(dir, NameFile).writeText(trimmed)
+        publish(dir, trimmed, scan.pdf)
         scan.copy(name = trimmed)
     }
 
@@ -225,12 +232,33 @@ class ScanStore(
 
         // 5. Rebuild PDF + combined text.
         pdfBuilder(finalPages, File(dir, "doc.pdf"))
+        publish(dir, scan.name, scan.pdf)
         val combined = staged.joinToString("\n\n") { it.second }.trim()
         val textFile = File(dir, TextFile)
         if (combined.isNotEmpty()) textFile.writeText(combined) else textFile.delete()
 
         return scan.copy(pages = finalPages, text = combined)
     }
+
+    /**
+     * Writes a public copy for every scan in [scans] that has none, such as scans saved before bunnyscan kept
+     * public copies.
+     */
+    suspend fun publishMissing(scans: List<Scan>) = withContext(ioDispatcher) {
+        for (scan in scans) {
+            val dir = scan.pdf.parentFile ?: continue
+            if (publicCopyOf(dir) == null) publish(dir, scan.name, scan.pdf)
+        }
+    }
+
+    /** Writes or refreshes the public copy of the scan in [dir], and records where it went. */
+    private fun publish(dir: File, name: String, pdf: File) {
+        val locator = publicCopies.save(publicCopyOf(dir), name, pdf) ?: return
+        File(dir, PublicCopyFile).writeText(locator)
+    }
+
+    private fun publicCopyOf(dir: File): String? =
+        File(dir, PublicCopyFile).takeIf { it.exists() }?.readText()?.trim()?.takeIf { it.isNotEmpty() }
 
     private fun pageTextFile(jpg: File): File =
         File(jpg.parentFile, jpg.nameWithoutExtension + ".txt")
@@ -273,6 +301,8 @@ class ScanStore(
         private const val NameFile = "name.txt"
         private const val StarredFile = "starred"
         private const val TextFile = "text.txt"
+        /** Holds the locator of the scan's public copy, as [PublicCopies.save] returned it. */
+        private const val PublicCopyFile = "public-copy.txt"
         private val LeftoverPagePattern = Regex("""page-\d+\.(jpg|txt)""")
 
         /** Clockwise turns tried for a sideways capture, in tie-break order. */

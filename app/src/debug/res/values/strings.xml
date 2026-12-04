@@ -2,4 +2,6 @@
 <resources>
     <!-- Debug builds are a separate app on the phone; the label tells them apart from the Play build. -->
     <string name="app_name">bunnyscan debug</string>
+    <!-- Keeps test scans out of the folder that holds the Play build's scans. -->
+    <string name="public_folder" translatable="false">bunnyscan debug</string>
 </resources>

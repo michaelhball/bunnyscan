@@ -27,6 +27,7 @@ class ScanViewModel internal constructor(
     init {
         viewModelScope.launch {
             _scans.value = store.loadAll()
+            store.publishMissing(_scans.value)
         }
     }
 

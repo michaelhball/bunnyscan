@@ -34,6 +34,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import android.os.Build
+import android.os.Environment
+import dev.migs.scan.R
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import dev.migs.scan.backup.BackupState
@@ -132,6 +136,10 @@ fun SettingsScreen(
                     Text("Add preset", style = MaterialTheme.typography.bodyLarge)
                 }
             }
+
+            item { Spacer(Modifier.height(12.dp)) }
+            item { SectionHeader("Files") }
+            item { FilesSection() }
 
             item { Spacer(Modifier.height(12.dp)) }
             item { SectionHeader("Backup") }
@@ -353,6 +361,30 @@ private val ShareFormat.label: String
         ShareFormat.Jpeg -> "JPEG"
         ShareFormat.Png -> "PNG"
     }
+
+/** Says where bunnyscan keeps the PDF of every scan for file managers and other apps. */
+@Composable
+private fun FilesSection() {
+    val folder = "${Environment.DIRECTORY_DOCUMENTS}/${stringResource(R.string.public_folder)}"
+    Column(modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            Text(text = "PDFs in $folder", style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = "Every scan is also saved there as a PDF named after the scan, so a file manager or " +
+                    "another app's upload screen can open it. Renaming, editing or deleting a scan here " +
+                    "changes its PDF there too.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Text(
+                text = "Scans stay inside bunnyscan on this phone. Saving PDFs to $folder needs Android 10 or newer.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
 
 private val LastBackupFormat: DateTimeFormatter =
     DateTimeFormatter.ofPattern("MMM d, yyyy · HH:mm").withZone(ZoneId.systemDefault())

@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
+import dev.migs.scan.data.PublicCopies
 import dev.migs.scan.data.ScanPayload
 import dev.migs.scan.data.ScanStore
 import dev.migs.scan.share.ShareFormat
@@ -37,7 +38,7 @@ class ScanFlowEndToEndTest {
         File(context.filesDir, "scans").deleteRecursively()
         File(context.cacheDir, "png").deleteRecursively()
         sourceDir = File(context.cacheDir, "e2e-src").apply { deleteRecursively(); mkdirs() }
-        store = ScanStore(context)
+        store = ScanStore(context, publicCopies = PublicCopies.None)
     }
 
     @After fun tearDown() {

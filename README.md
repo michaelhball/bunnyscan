@@ -43,6 +43,10 @@ is just a thin wrapper around it: launch the scanner, save the result, share.
   once, the app mirrors scans there
 - Thumbnails of the first page on every row
 - Scans persist between launches on local storage
+- **PDFs in Documents/bunnyscan**: every scan is also saved there as a PDF
+  named after the scan, so file managers and other apps' upload screens can
+  open it (Android 10 and newer). Renaming, editing or deleting a scan
+  changes its PDF too. Debug builds use Documents/bunnyscan debug.
 - Adaptive launcher icon, branded splash, light + dark mode
 
 ## Not (yet) in the app
@@ -89,8 +93,8 @@ you run it (a `google_apis_playstore` system image is downloaded —
 
 | Suite | Files | What it covers |
 |---|---|---|
-| Local | `ScanStoreTest`, `CardComposerTest`, `ShareFormatTest`, `SharingTest`, `ScanViewModelTest` | persistence, card page layout, intent shape, PNG re-encode cache, ViewModel state |
-| On-device | `SharingFileProviderTest`, `MigsScanAppUiTest`, `ScanFlowEndToEndTest` | real FileProvider URIs, Compose screens, scan → persist → share round-trip |
+| Local | `ScanStoreTest`, `ScanStorePublicCopyTest`, `CardComposerTest`, `ShareFormatTest`, `SharingTest`, `ScanViewModelTest` | persistence, card page layout, intent shape, PNG re-encode cache, ViewModel state |
+| On-device | `SharingFileProviderTest`, `DocumentsFolderTest`, `MigsScanAppUiTest`, `ScanFlowEndToEndTest` | real FileProvider URIs, PDFs in the Documents folder, Compose screens, scan → persist → share round-trip |
 
 The local suite runs in CI on every push; the on-device suite is intended
 to run against a plugged-in phone or an emulator.

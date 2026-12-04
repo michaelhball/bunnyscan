@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">bunnyscan</string>
+    <!-- The folder inside Documents that holds a PDF of every scan, for file managers and other apps. -->
+    <string name="public_folder" translatable="false">bunnyscan</string>
 </resources>

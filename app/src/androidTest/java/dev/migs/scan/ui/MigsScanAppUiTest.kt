@@ -16,6 +16,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import dev.migs.scan.Fixtures
+import dev.migs.scan.data.PublicCopies
 import dev.migs.scan.data.ScanPayload
 import dev.migs.scan.data.ScanStore
 import dev.migs.scan.data.TextExtractor
@@ -43,7 +44,7 @@ class MigsScanAppUiTest {
         File(app.filesDir, "scans").deleteRecursively()
         sourceDir = File(app.cacheDir, "ui-fixtures").apply { deleteRecursively(); mkdirs() }
         // Skip OCR in UI tests — Play Services isn't a fast-path on emulator startup.
-        store = ScanStore(app, Dispatchers.Unconfined, TextExtractor.Empty)
+        store = ScanStore(app, Dispatchers.Unconfined, TextExtractor.Empty, publicCopies = PublicCopies.None)
     }
 
     @After fun tearDown() {
@@ -205,6 +206,7 @@ class MigsScanAppUiTest {
             Dispatchers.Unconfined,
             TextExtractor { f -> "OCR ${f.name.substringAfter("page-").substringBefore('.')}" },
             pdfBuilder = { pages, out -> out.writeText("pdf:${pages.size}") },
+            publicCopies = PublicCopies.None,
         )
         val scan = runBlocking {
             pagedStore.persist(
@@ -253,7 +255,7 @@ class MigsScanAppUiTest {
         var call = 0
         val ocrStore = ScanStore(app, Dispatchers.Unconfined, TextExtractor {
             if (call++ == 0) "INVOICE 2024-05-21\nElectricity bill" else ""
-        })
+        }, publicCopies = PublicCopies.None)
         runBlocking {
             ocrStore.persist(payload(label = "a")).also { ocrStore.rename(it, "Photo 1") }
             ocrStore.persist(payload(label = "b")).also { ocrStore.rename(it, "Photo 2") }
